@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log in</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <nav>
+    <span class="brand">software-registry</span>
+    <a href="./index.html">Verify</a>
+    <a href="./history.html">History</a>
+    <a href="./register.html">Publish</a>
+    <a href="./login.html" class="active">Log in</a>
+  </nav>
+  <main>
+    <section class="card" style="max-width:380px">
+      <h1>Log in</h1>
+      <p class="muted small">maintainers and admins only. the cookie is an opaque session id, marked httpOnly.</p>
+      <div class="error hidden" id="err"></div>
+      <form id="form">
+        <div class="field">
+          <label for="u">Username</label>
+          <input type="text" id="u" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="p">Password</label>
+          <input type="password" id="p" autocomplete="current-password" required />
+        </div>
+        <button type="submit">Log in</button>
+      </form>
+      <p class="small muted" style="margin-top:14px">
+        demo accounts: <span class="mono">admin admin123</span>, <span class="mono">alice alice123</span>, <span class="mono">bob bob123</span>
+        &nbsp;·&nbsp; no account? <a href="./signup.html">create one</a>
+      </p>
+      <div class="okbox hidden" id="created" style="margin-top:12px"></div>
+    </section>
+  </main>
+  <script type="module" src="/src/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registry history</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <nav>
+    <span class="brand">software-registry</span>
+    <a href="./index.html">Verify</a>
+    <a href="./history.html" class="active">History</a>
+    <a href="./register.html">Publish</a>
+    <a href="./login.html">Log in</a>
+  </nav>
+  <main>
+    <section class="card">
+      <h1>Registry history</h1>
+      <p class="muted small">
+        Every line below is a signed entry in an append-only log. Click a row to
+        inspect the full entry, its inclusion proof, and to re-verify it against
+        the signed tree head.
+      </p>
+      <table id="logtable">
+        <thead>
+          <tr>
+            <th>#</th><th>Project</th><th>Version</th><th>Author</th><th>Date</th><th>Hash</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="logbody"></tbody>
+      </table>
+      <div id="detail"></div>
+    </section>
+  </main>
+  <footer>
+    revocation is a new entry, never a deletion: the log can only grow.
+  </footer>
+  <script type="module" src="/src/history.js"></script>
+</body>
+</html>

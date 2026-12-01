@@ -1,0 +1,26 @@
+{
+  "name": "software-registry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Signed release registry with an RFC 6962 append-only Merkle log and independent verification",
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "start": "node server/index.js",
+    "build": "vite build",
+    "seed": "node scripts/seed.js",
+    "demo": "node scripts/demo_attack.js",
+    "demo:happy": "node scripts/demo_happy.js",
+    "e2e": "node scripts/e2e.js",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "dependencies": {
+    "@noble/ed25519": "^3.2.0",
+    "@noble/hashes": "^2.4.0",
+    "cookie-session": "^2.1.1",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0"
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "username": "admin",
+    "role": "admin",
+    "passwordHash": "772f20ab04a9b50d178244223ca5f434:084fe8d2c91f27ec805f09c172ebab75a726312100b6b2c5e0c567a2f9574eff74b19a7ae79b4976614e12fb52c05347aa0453af8af8e75a6edd57da227bdf39",
+    "publicKey": ""
+  },
+  {
+    "username": "alice",
+    "role": "maintainer",
+    "passwordHash": "557f5d44f6ae943a3caa4c80250d02ff:1b2169636cc88aef4c339f8fbe326b8d66bd5ee1e9ea43d7b62c6255f93e85825409ab243065fcf5db7f4a0704e16cbfff85e22bb8dd4d7072b266f1abb10977",
+    "publicKey": "aaf36ddc9d3d6a533d895ab7236638ad2ac681c85ebfcdf50d396a8ca8e95870"
+  },
+  {
+    "username": "bob",
+    "role": "maintainer",
+    "passwordHash": "af16bc5af10adb6c85997255e3ba0f90:e8be58a42d9f0eed724851fb31ff0bf1e090c441b9c1e7e708d445a5510aef6b0cbe60d719a1616969889ef6b730aae2ef564270916f29388fe3435016ef7a1e",
+    "publicKey": "65a26baa8d796c86546e718ce43a40b1e63dca3181531acd23a41a0be0f6fdfd"
+  }
+]

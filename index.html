@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verify a release</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <nav>
+    <span class="brand">software-registry</span>
+    <a href="./index.html" class="active">Verify</a>
+    <a href="./history.html">History</a>
+    <a href="./register.html">Publish</a>
+    <a href="./login.html">Log in</a>
+  </nav>
+  <main>
+    <section class="card">
+      <h1>Verify a release</h1>
+      <p class="muted small">
+        Drop the file you downloaded. Seven checks run locally: file hash, maintainer
+        signature, revocation status, inclusion proof, tree head signature, pinned
+        root, and consistency proof. Nothing about your file is uploaded, only its
+        hash leaves the page as part of registry reads that are already public.
+      </p>
+      <div id="dropzone">
+        <p>drag a release file here, or <label class="browse">browse<input type="file" hidden /></label></p>
+        <p class="small">seeded demo files are served at <span class="mono">/api/files/&lt;project&gt;-&lt;version&gt;.zip</span></p>
+      </div>
+      <p class="small mono muted hidden" id="chosen" style="margin-top:10px"></p>
+    </section>
+
+    <section class="card hidden" id="stages-card">
+      <div class="section-label">Verification stages</div>
+      <div id="stages"></div>
+    </section>
+
+    <section id="verdict" class="hidden"></section>
+
+    <section class="card">
+      <div class="section-label">Pinned tree head (this browser)</div>
+      <div class="pinrow" id="pinrow">
+        <span class="muted small">loading</span>
+      </div>
+    </section>
+  </main>
+  <footer>
+    the pin is public data: tampering with it can only make future checks stricter, never weaker.
+    the session cookie is different, it is a secret, so it is httpOnly.
+  </footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

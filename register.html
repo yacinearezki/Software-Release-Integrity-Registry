@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Publish a release</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <nav>
+    <span class="brand">software-registry</span>
+    <a href="./index.html">Verify</a>
+    <a href="./history.html">History</a>
+    <a href="./register.html" class="active">Publish</a>
+    <a href="./login.html">Log in</a>
+  </nav>
+  <main>
+    <section class="card">
+      <h1>Publish a release</h1>
+      <div class="pinrow" id="me">
+        <span class="muted small">checking session...</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-label">Maintainer key</div>
+      <p class="small muted">
+        The keypair is created in this browser. The private half is kept under
+        your username in localStorage and never sent anywhere; only the public
+        half is registered with the server, and it is what the server will
+        check your signatures against. Download the key file as a backup: if
+        this browser ever loses it, importing the file brings the identity back.
+      </p>
+      <div id="keystate"><span class="muted small">loading...</span></div>
+      <div class="error hidden" id="keyerr"></div>
+      <div class="pinrow" style="margin-top:12px">
+        <button id="gen">Generate a keypair</button>
+        <label class="btn ghost">Import key file<input type="file" id="keyfile" hidden accept=".key,.txt" /></label>
+        <button id="dlkey" class="ghost hidden">Download key file</button>
+        <button id="drop" class="ghost hidden">Remove key from this browser</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-label">Register a new release</div>
+      <div class="field">
+        <label for="project">Project</label>
+        <input type="text" id="project" placeholder="meshrelay" />
+      </div>
+      <div class="field">
+        <label for="version">Version</label>
+        <input type="text" id="version" placeholder="1.1.0" />
+      </div>
+      <div id="dropzone">
+        <p>drop the release file here, or <label class="browse">browse<input type="file" hidden /></label></p>
+      </div>
+      <p class="small mono muted hidden" id="chosen" style="margin-top:10px"></p>
+      <div class="error hidden" id="puberr" style="margin-top:12px"></div>
+      <div class="okbox hidden" id="pubok" style="margin-top:12px"></div>
+      <div class="pinrow" style="margin-top:12px">
+        <button id="publish">Sign and publish</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-label">Revoke one of your releases</div>
+      <p class="small muted">
+        A revocation is a new signed entry that points at the release hash.
+        Nothing is deleted, the log only grows, and the verify page picks it up
+        as stage 3.
+      </p>
+      <div class="field">
+        <label for="target">Release</label>
+        <select id="target"></select>
+      </div>
+      <div class="field">
+        <label for="reason">Reason</label>
+        <input type="text" id="reason" placeholder="tampered build, do not use" />
+      </div>
+      <div class="error hidden" id="reverr"></div>
+      <div class="okbox hidden" id="revok" style="margin-top:12px"></div>
+      <div class="pinrow" style="margin-top:12px">
+        <button id="revoke">Sign and revoke</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-label">Division of trust</div>
+      <p class="small">
+        The browser does the hashing and the signing. The server trusts none of
+        it: it independently re-verifies your signature against the stored
+        public key, checks that the entry author is your session user, and
+        rejects a project + version pair that is already in the log. Only after
+        those checks is the entry appended to the Merkle tree.
+      </p>
+    </section>
+  </main>
+  <script type="module" src="/src/register.js"></script>
+</body>
+</html>
