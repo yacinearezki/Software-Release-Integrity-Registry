@@ -1,0 +1,77 @@
+{
+  "_format": "hh-sol-cache-2",
+  "files": {
+    "C:\\Users\\yacin\\Downloads\\software-registry(2)\\blockchain\\contracts\\ReleaseRegistry.sol": {
+      "lastModificationDate": 1796509627164,
+      "contentHash": "6688aa4f8d0fbe01878edfe86cb52e37",
+      "sourceName": "contracts/ReleaseRegistry.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.24"
+      ],
+      "artifacts": [
+        "ReleaseRegistry"
+      ]
+    },
+    "C:\\Users\\yacin\\Downloads\\Software-Release-Integrity-Registry\\blockchain\\contracts\\ReleaseRegistry.sol": {
+      "lastModificationDate": 1796510912505,
+      "contentHash": "6688aa4f8d0fbe01878edfe86cb52e37",
+      "sourceName": "contracts/ReleaseRegistry.sol",
+      "solcConfig": {
+        "version": "0.8.24",
+        "settings": {
+          "optimizer": {
+            "enabled": true,
+            "runs": 200
+          },
+          "evmVersion": "paris",
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.24"
+      ],
+      "artifacts": [
+        "ReleaseRegistry"
+      ]
+    }
+  }
+}

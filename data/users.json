@@ -2,19 +2,19 @@
   {
     "username": "admin",
     "role": "admin",
-    "passwordHash": "772f20ab04a9b50d178244223ca5f434:084fe8d2c91f27ec805f09c172ebab75a726312100b6b2c5e0c567a2f9574eff74b19a7ae79b4976614e12fb52c05347aa0453af8af8e75a6edd57da227bdf39",
+    "passwordHash": "e070a85f42c68bc1e6504934c99d9c8c:eaa1a780f391fed55c432579daf29f7e29613b8f8722117df61b99d7618a7abf54ac5282a3eacc3991ce5a9e16e2e47d85807c99f0a54117ab9197d19d523d45",
     "publicKey": ""
   },
   {
     "username": "alice",
     "role": "maintainer",
-    "passwordHash": "557f5d44f6ae943a3caa4c80250d02ff:1b2169636cc88aef4c339f8fbe326b8d66bd5ee1e9ea43d7b62c6255f93e85825409ab243065fcf5db7f4a0704e16cbfff85e22bb8dd4d7072b266f1abb10977",
+    "passwordHash": "566bd3aac1952f1f1cdc8fda839cefbf:f32d58f8001c5fbedb43d607d6b98b7db6a68c970e5afe0cbec9f132022efc090de58446fd781f1ac598eec3084ac649be19fa732b928b43f7a45243a0772a3f",
     "publicKey": "aaf36ddc9d3d6a533d895ab7236638ad2ac681c85ebfcdf50d396a8ca8e95870"
   },
   {
     "username": "bob",
     "role": "maintainer",
-    "passwordHash": "af16bc5af10adb6c85997255e3ba0f90:e8be58a42d9f0eed724851fb31ff0bf1e090c441b9c1e7e708d445a5510aef6b0cbe60d719a1616969889ef6b730aae2ef564270916f29388fe3435016ef7a1e",
+    "passwordHash": "8a582743dc35845bdf4ec5e31ccd0adc:3b72dc08aded16913ba61422f0d5e696aec4150186e8048d534e3a13ac5b5dbbf506a802d99f5a9a790c64434401272a83167aa6ed7bf5764f15d527c0c20c45",
     "publicKey": "65a26baa8d796c86546e718ce43a40b1e63dca3181531acd23a41a0be0f6fdfd"
   }
 ]

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Release Registry - On-chain mode</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">Release Registry</a>
+    <nav>
+      <a href="/">Verify</a>
+      <a href="/register.html">Register</a>
+      <a href="/history.html">History</a>
+      <a href="/contract.html" class="active">On-chain mode</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1>On-chain mode (Solidity contract)</h1>
+    <p class="hint">
+      This page talks to the <code>ReleaseRegistry</code> smart contract through MetaMask on a
+      local Hardhat network (chain 31337). Start the chain with <code>npm run node</code> in
+      <code>blockchain/</code>, deploy with <code>npm run deploy</code>, then import a Hardhat
+      account into MetaMask.
+    </p>
+
+    <section class="card" id="connect-card">
+      <h2>Connection</h2>
+      <p>Status: <span id="net-status" class="mono">disconnected</span></p>
+      <p>Contract: <span id="contract-addr" class="mono">not configured</span></p>
+      <p>Your address: <span id="my-addr" class="mono">-</span></p>
+      <p>Your role: <span id="my-role" class="mono">-</span></p>
+      <button id="btn-connect">Connect MetaMask</button>
+    </section>
+
+    <section class="card">
+      <h2>Publish a release</h2>
+      <p class="hint">Maintainer only. The contract stores the SHA-256 hash of the artifact on chain.</p>
+      <label>Product <input id="pub-product" type="text" placeholder="MeshRelay" /></label>
+      <label>Version <input id="pub-version" type="text" placeholder="1.0.0" /></label>
+      <label>Artifact file <input id="pub-file" type="file" /></label>
+      <p class="hint">File hash: <span id="pub-hash" class="mono">-</span></p>
+      <button id="btn-publish">Publish to chain</button>
+      <p id="pub-result" class="mono result"></p>
+    </section>
+
+    <section class="card">
+      <h2>Revoke a release</h2>
+      <p class="hint">Maintainer only. Appends a revoke entry; the publish entry is never altered.</p>
+      <label>Product <input id="rev-product" type="text" placeholder="MeshRelay" /></label>
+      <label>Version <input id="rev-version" type="text" placeholder="1.0.0" /></label>
+      <button id="btn-revoke">Revoke on chain</button>
+      <p id="rev-result" class="mono result"></p>
+    </section>
+
+    <section class="card">
+      <h2>Verify a download</h2>
+      <p class="hint">Anyone can call this. The contract compares the file hash with the stored one.</p>
+      <label>Product <input id="ver-product" type="text" placeholder="MeshRelay" /></label>
+      <label>Version <input id="ver-version" type="text" placeholder="1.0.0" /></label>
+      <label>Downloaded file <input id="ver-file" type="file" /></label>
+      <p class="hint">File hash: <span id="ver-hash" class="mono">-</span></p>
+      <button id="btn-verify">Verify against contract</button>
+      <p id="ver-result" class="mono result"></p>
+    </section>
+
+    <section class="card">
+      <h2>On-chain log (append-only)</h2>
+      <p><span id="log-count" class="mono">0</span> entries stored in the contract.</p>
+      <button id="btn-refresh">Refresh log</button>
+      <table id="log-table">
+        <thead><tr><th>#</th><th>Kind</th><th>Product</th><th>Version</th><th>File hash</th><th>Author</th></tr></thead>
+        <tbody id="log-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script type="module" src="/src/contract.js"></script>
+</body>
+</html>
