@@ -7,9 +7,7 @@ registry's own claim about its current state.
 
 made by KAIZRA YACINE , SOUHAIB DJENANE , TALEB WASSIM
 
-A detailed, code-level companion document lives in
-[docs/EXPLAINED.md](docs/EXPLAINED.md); every hash and every output below was
-produced by the code in this repository.
+
 
 ## 1. The problem
 
@@ -17,12 +15,37 @@ If the hash and the file live on the same server, an attacker who compromises
 that server can replace both. An independent registry breaks that single
 point of compromise — but only if the verifier does not have to trust the
 registry either, because the registry itself is just another server that can
-be compromised, rolled back, or made to lie quietly. This project therefore
-verifies six independent facts locally before saying "safe", and it treats
-the registry's signed tree head not as an answer but as a claim to be
-checked against a root the client remembered itself.
+be compromised, rolled back, or made to lie quietly. The project therefore
+checks every fact locally before saying "safe", and treats the registry's
+signed tree head not as an answer but as a claim to be checked against a
+root the client remembered itself.
 
-## 2. The threat model
+## 2. How it works
+
+Two independent layers enforce the same two invariants: the entry log is
+append-only, and only authorised maintainers can write to it.
+
+**Off-chain layer** (the main app in this repository). An Express API holds
+the RFC 6962 Merkle log (`shared/merkle.js`: leaf `sha256(0x00 || data)`,
+node `sha256(0x01 || l || r)`, promotion, never duplication). Release
+entries are signed by maintainers with Ed25519 over canonical JSON
+(`shared/canonical.js`); the server checks every signature before appending
+and signs only the tree head. The browser pages run a seven-stage
+verification pipeline — file hash, maintainer signature, revocation,
+inclusion proof, pinned server key, pinned tree size, consistency proof
+against the root the client pinned on first use — and report one failure
+code per stage. The maintainer's private key never leaves the browser; only
+public keys and signatures cross the network.
+
+**On-chain layer** (`blockchain/`). The same rules as a Solidity contract,
+`ReleaseRegistry.sol`, on a local Hardhat network (chain id 31337, no real
+value). An `admin` grants and revokes `maintainer` rights; only maintainers
+can call `publish` and `revoke`; both append an entry, and there is no edit
+or delete path in the ABI. An unauthorised call is rejected by the contract
+itself with a custom error, not by a hidden front-end button. The client
+page `contract.html` talks to it with ethers.js v6 through MetaMask.
+
+## 3. What it defends against
 
 Eight attacks are implemented, in order of increasing sophistication, in
 `scripts/demo_attack.js`. Each one is caught by a different layer.
@@ -38,79 +61,7 @@ Eight attacks are implemented, in order of increasing sophistication, in
 | 7 | compromised server | truncate the log to hide recent releases | stage 7: pinned size | `LOG_SHRANK` |
 | 8 | malicious infrastructure | serve two different trees to two clients | stage 7: pinned root at a given size | `SPLIT_VIEW` |
 
-## 3. Design decisions
-
-**RFC 6962 promotion, not Bitcoin duplication.** When a subtree has an odd
-number of leaves, the odd leaf is carried up a level unchanged (promotion),
-instead of being paired with a copy of itself (duplication). Bitcoin's
-duplication allows two different logs to produce the same root — CVE-2012-2459
-— and the same trick enables split-view games in a transparency log. RFC
-6962's promotion makes the tree shape a pure function of the leaf count, so
-there is exactly one valid root per history. Everything in `shared/merkle.js`
-follows the RFC: leaf `sha256(0x00 || data)`, node `sha256(0x01 || l || r)`,
-and the exact recursion for audit paths and consistency proofs, verified
-exhaustively in the tests.
-
-**The `0x00` / `0x01` prefixes.** Leaves and interior nodes hash with
-different one-byte prefixes, so a leaf hash can never be replayed as an
-interior node or vice versa. This is the second preimage resistance that RFC
-6962 mandates; without it one forged proof type could be transmuted into the
-other. The test suite proves the property by substituting leaf hashes into
-audit paths and asserting rejection.
-
-**Canonical JSON.** Every signature is computed over a canonical
-serialization: keys sorted, no whitespace. Otherwise the same logical object
-can serialize differently depending on key insertion order, and a signature
-checked against a reordered copy fails or — worse — verifies a different
-message. `shared/canonical.js` is the single function both sides use, so the
-bytes signed and the bytes verified are the same bytes by construction.
-
-**httpOnly cookie for the session, localStorage for the pin and the key.**
-The session cookie holds an opaque id, is `httpOnly`, `sameSite: lax`,
-`secure` in production, and expires in 24 h; it is a secret, so javascript
-cannot read it, and an xss cannot steal a session. The pinned tree head is
-public data; theft is meaningless and tampering backfires — a forged pin is
-just a foreign or older root, and every later consistency check becomes
-stricter, never weaker. Two storage media, opposite threat models, opposite
-treatments.
-
-**Everything runs in the browser, including the signing.** The maintainer
-generates or imports an Ed25519 keypair on the publish page; the private half
-stays in that browser (localStorage, never sent anywhere) and only the public
-half is registered with the server. Hashing and signing happen in the page
-with the same `shared/` code the server and the tests use, so a signature the
-browser produces is exactly the signature the server re-verifies. The
-tradeoff is stated honestly: a production deployment would keep the private
-key in an HSM or an offline signer; this project trades that hardening for a
-workflow that needs no terminal, which is acceptable because the key never
-crosses the network — the wire only ever carries public keys and signatures.
-
-**The server is a witness, not an authority.** Release entries are signed by
-maintainers; the server independently verifies each signature against the
-stored public key before appending (and rejects a forged one with 400). The
-server signs only the tree head of what it actually holds. The client treats
-that signature as identification, not as permission: even a validly signed
-tree head must still be bridged to the client's own pinned root by a
-consistency proof before history is accepted.
-
-## 4. What is NOT defended
-
-- **Maintainer key compromise.** A leaked maintainer private key can sign a
-  malicious entry that verifies cleanly. In this build the private key lives
-  in the maintainer's browser storage, so it inherits the browser's own
-  threat model (a compromised machine compromises the key). The known
-  defense is hardware-backed keys plus key transparency (a public log of
-  keys and rotations); out of scope here.
-- **First use (TOFU).** A client that has never pinned anything trusts its
-  first view by construction. Multi-client gossip is the real fix; noted as
-  future work.
-- **Server key compromise against new clients.** Pinned clients reject a
-  re-keyed server (stage 5). A client with no pin has nothing to compare
-  against and accepts the first forged tree head it sees.
-- **Availability.** If the registry is down, verification fails outright. A
-  production client would cache its last tree head and proofs locally.
-
-## 5. Quickstart
+## 4. Running the app (off-chain)
 
 ```
 npm install
@@ -118,45 +69,76 @@ npm run seed      # builds data/: registry, users, keys, demo release files
 npm run dev       # express on :3000 (api) + vite on :5173 (client)
 ```
 
-Demo accounts: `admin / admin123`, `alice / alice123`, `bob / bob123`
-(demo only; passwords are scrypt-hashed server side).
+Then open `http://localhost:5173`. Demo accounts: `admin / admin123`,
+`alice / alice123`, `bob / bob123` (passwords are scrypt-hashed server side;
+the first account created on a fresh registry becomes the admin).
 
-Then open `http://localhost:5173` (dev) — or run `npm run build && npm start`
-to serve the built client and the api together on `http://localhost:3000`:
+- verify page: drop `data/files/sentinel-agent-1.0.0.zip`, watch the seven
+  stages and the verdict;
+- history page: inspect any entry and its inclusion proof;
+- publish page: log in, generate a maintainer key, drop a file, sign and
+  publish — then revoke it and re-verify to see stage 3 return `REVOKED`.
 
-- the verify page: drop `data/files/sentinel-agent-1.0.0.zip`, watch seven
-  green checks and the verdict;
-- the history page: inspect any entry, its inclusion proof, re-verify it;
-- the publish page: log in (or create an account), generate a maintainer key,
-  drop a file, sign and publish — then revoke it and watch stage 3 catch it;
-- the attack demo: `npm run demo` — all eight attacks must print CAUGHT;
-- the clean path: `npm run demo:happy`;
-- the browser flow against a scratch registry: `npm run e2e` — signup, key
-  registration, publish, revocation and the pipeline verdicts, 12 checks.
+To serve the built client and the API together on `http://localhost:3000`:
+`npm run build && npm start`.
 
-Creating an account from the browser (`signup.html`) makes you a maintainer:
-the password is scrypt-hashed server side, and the first account on a fresh
-registry becomes the admin.
+## 5. Running the blockchain (on-chain)
 
-## 6. Test results
+Two terminals, from the `blockchain/` directory:
 
 ```
-$ npm test
-ℹ tests 56
-ℹ suites 0
-ℹ pass 56
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 1072.495489
+cd blockchain
+npm install
+npm run compile   # compiles ReleaseRegistry.sol
+npm run node      # terminal 1: local chain on 127.0.0.1:8545 (chain 31337)
+npm run deploy    # terminal 2: deploys and writes src/contract-config.json
 ```
 
-The merkle suite is exhaustive, not sampled: every inclusion proof for every
+`npm run deploy` writes the contract address and chain id into
+`src/contract-config.json`, which the client reads automatically.
+
+Then:
+
+1. open `http://localhost:5173/contract.html` (the On-chain mode page);
+2. import a Hardhat test account into MetaMask — `npm run node` prints
+   twenty accounts with their private keys in its terminal — and add the
+   network with RPC URL `http://127.0.0.1:8545` and chain id `31337` if it
+   is not already there;
+3. connect, then publish a file (hashed in the browser), revoke it, verify
+   a download, and browse the append-only log on the same page.
+
+## 6. Running the tests
+
+Off-chain, from the main directory:
+
+```
+npm test          # 56 passing
+```
+
+The Merkle suite is exhaustive, not sampled: every inclusion proof for every
 leaf of every tree size 1 to 32 (528 combinations) and every consistency
-proof for every pair `0 <= m < n <= 32` (527 combinations) is generated and
-verified, then attacked — every single tampered proof node must be rejected,
-a leaf hash substituted into a path must be rejected (the `0x00`/`0x01`
+proof for every pair `0 <= m < n <= 32` (527 combinations) is generated,
+verified, and then attacked — tampered proof nodes must be rejected, a leaf
+hash substituted into an audit path must be rejected (the `0x00`/`0x01`
 domain separation), and a tree with one rewritten leaf must fail the
 consistency check from the original root. Ed25519 is checked against the
 RFC 8032 test vectors, not against itself.
+
+On-chain, from `blockchain/`:
+
+```
+npm test          # 19 passing; no running node needed
+```
+
+Covers role gating (unauthorised `publish`, `revoke`, and role management
+all revert), duplicate and zero-hash rejection, the publish / revoke
+lifecycle, events, `verifyDownload` with a tampered hash, and the
+append-only guarantee (entries never change, the count only grows).
+
+End-to-end checks (each starts its own scratch server, no dev server needed):
+
+```
+npm run demo        # the eight attacks of section 3 — all eight print CAUGHT
+npm run demo:happy  # the clean path: pin, verify, publish, append, prove
+npm run e2e         # full browser flow against a scratch registry, 12 checks
+```
