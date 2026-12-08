@@ -142,3 +142,11 @@ npm run demo        # the eight attacks of section 3 — all eight print CAUGHT
 npm run demo:happy  # the clean path: pin, verify, publish, append, prove
 npm run e2e         # full browser flow against a scratch registry, 12 checks
 ```
+## 6. running the presentation 
+
+
+```
+cd Software-Integrity-Release
+npm run build
+npm run dev
+```
