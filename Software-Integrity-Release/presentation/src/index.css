@@ -1,0 +1,66 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+@theme {
+  --color-ink: #101114;
+  --color-ink-2: #16171b;
+  --color-ink-3: #1d1f24;
+  --color-paper: #f2f0e9;
+  --color-lime: #c8ff65;
+  --color-mute: #888d98;
+  --color-dim: #737884;
+  --color-line: rgba(242, 240, 233, 0.1);
+  --color-line-2: rgba(242, 240, 233, 0.18);
+  --color-threat: #f0625a;
+  --color-amber: #f2c14e;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #0b0c0e;
+  color: var(--color-paper);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+button {
+  cursor: pointer;
+}
+button:focus-visible,
+[role='button']:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* subtle dotted grid used as a technical backdrop */
+.grid-bg {
+  background-image: radial-gradient(rgba(242, 240, 233, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
