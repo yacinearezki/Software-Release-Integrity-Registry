@@ -147,6 +147,7 @@ npm run e2e         # full browser flow against a scratch registry, 12 checks
 
 ```
 cd Software-Integrity-Release
+cd presentation
 npm run build
 npm run dev
 ```
